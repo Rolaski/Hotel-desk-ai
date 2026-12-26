@@ -1,0 +1,27 @@
+# Klucze API
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Frontend
+node_modules/
+frontend/build/
+frontend/.react-router/
+
+# Ustawienia lokalne Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Kopia robocza danych hotelu
+data/runtime/
+
+# Edytory i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
