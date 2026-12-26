@@ -1,0 +1,2 @@
+"""Backend asystenta recepcji hotelowej.
+"""

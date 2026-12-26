@@ -1,0 +1,117 @@
+.section {
+  padding: var(--section) var(--gutter);
+  background: var(--mist);
+}
+
+.intro {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 62rem;
+}
+
+.intro h2 {
+  font-size: var(--text-title);
+}
+
+.intro p {
+  max-width: 38em;
+  font-size: var(--text-lead);
+  color: var(--slate);
+}
+
+.list {
+  position: relative;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.list button {
+  padding-block: 0.5rem;
+  min-height: 2.75rem;
+  font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.875rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #65758a;
+  transition: color var(--state) ease;
+}
+
+.list button:hover {
+  color: var(--oxford);
+}
+
+.list button[aria-expanded="true"] {
+  color: var(--ink);
+}
+
+.list dl {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.list dl[hidden] {
+  display: none;
+}
+
+.list dl > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.list dt {
+  color: var(--slate);
+}
+
+.list dd {
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.75rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.list dl > div:last-child {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--ink);
+  font-weight: 600;
+}
+
+.list dl > div:last-child dt {
+  font-weight: 400;
+}
+
+@media (min-width: 900px) {
+  .list {
+    min-height: 27rem;
+  }
+
+  .list li {
+    width: 50%;
+  }
+
+  .list dl {
+    position: absolute;
+    top: 0.75rem;
+    right: 0;
+    width: 46%;
+  }
+}
+
+@media (max-width: 899px) {
+  .list li {
+    border-top: 1px solid var(--line);
+  }
+
+  .list button {
+    width: 100%;
+    padding-block: 1.125rem;
+  }
+
+  .list dl {
+    padding-block: 0.25rem 2rem;
+  }
+
+  .list dl > div {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+}

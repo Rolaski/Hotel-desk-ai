@@ -11,7 +11,7 @@
 
 Course project for *Application of Artificial Intelligence Methods* (UEW, team of five).
 
-> **Status:** project skeleton. The application logic has not been written yet.
+> **Status:** the website and the reception panel work on sample data. The Python backend is still a skeleton.
 
 ### About
 
@@ -46,14 +46,16 @@ The receptionist sees the whole conversation in Polish and the event log on a we
 
 | Path | Contents | Owner |
 |---|---|---|
-| `backend/voice/` | Speech-to-text, text-to-speech, model comparison | Person 1 |
-| `backend/agent/` | Agent, prompts, translation, protected names, security | Person 2 |
-| `backend/hotel/`, `data/` | Hotel data, packages, price list, opening hours | Person 3 |
-| `backend/reservations/` | Tables, parking, package changes; also the reception panel | Person 4 |
-| `backend/items/` | Chat commands: handing out items, stock, deposits, charges, tickets | Person 5 |
-| `frontend/` | Web page (details to be decided) | – |
+| `backend/voice/` | Speech-to-text, text-to-speech, model comparison | Maciej |
+| `backend/agent/` | Agent, prompts, translation, protected names, security | Michał |
+| `backend/hotel/`, `data/` | Hotel data, packages, price list, opening hours | Radek (`repository.py`: Maciej) |
+| `backend/reservations/` | Tables, parking, package changes | Maciej |
+| `backend/items/` | Chat commands: handing out items, stock, deposits, charges, tickets | Olaf |
+| `frontend/` | Website and reception panel | Jakub |
 | `tests/` | Tests and conversation scenarios | Everyone |
-| `docs/` | Report | Everyone |
+| `docs/` | Work split, website schema, report | Everyone |
+
+Detailed tasks are in [docs/team.md](docs/team.md), and the website schema is in [docs/website.md](docs/website.md) (both in Polish).
 
 ### Hotel data
 
@@ -110,11 +112,23 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Then add your API keys to `.env`. The team's working rules are in [CONTRIBUTING.md](CONTRIBUTING.md) (in Polish).
+Then add your API keys to `.env`.
+
+To run the website (Node.js 22.22 or newer):
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+It opens at `http://localhost:5173`, and the reception panel is at `/recepcja`.
+
+The team's working rules are in [CLAUDE.md](CLAUDE.md), and the design rules for the website are in [.claude/skills/website/SKILL.md](.claude/skills/website/SKILL.md) (both in Polish).
 
 ### Technologies
 
-Python · OpenAI API (Responses, GPT Transcribe, TTS) · ElevenLabs · pandas
+Python · OpenAI API (Responses, GPT Transcribe, TTS) · ElevenLabs · pandas · React · React Router · TypeScript · Vite
 
 > **Note:** `gpt-4o-mini-tts` is due to be shut down on 6 January 2027. Use ElevenLabs or the Realtime API (`gpt-realtime-2.1-mini`) for speech.
 
@@ -128,7 +142,7 @@ Python · OpenAI API (Responses, GPT Transcribe, TTS) · ElevenLabs · pandas
 
 Projekt zaliczeniowy z przedmiotu *Zastosowanie metod sztucznej inteligencji* (UEW, zespół 5-osobowy).
 
-> **Status:** szkielet projektu. Logika aplikacji nie została jeszcze napisana.
+> **Status:** strona i panel recepcji działają na danych przykładowych. Backend w Pythonie jest jeszcze szkieletem.
 
 ### O projekcie
 
@@ -163,14 +177,16 @@ Recepcjonista widzi całą rozmowę po polsku i log zdarzeń na stronie internet
 
 | Ścieżka | Zawartość | Odpowiada |
 |---|---|---|
-| `backend/voice/` | Transkrypcja, synteza mowy, porównanie modeli | Osoba 1 |
-| `backend/agent/` | Agent, prompty, tłumaczenie, nazwy chronione, bezpieczeństwo | Osoba 2 |
-| `backend/hotel/`, `data/` | Dane hotelu, pakiety, cennik, godziny otwarcia | Osoba 3 |
-| `backend/reservations/` | Stoliki, parking, zmiana pakietu; także panel recepcji | Osoba 4 |
-| `backend/items/` | Polecenia z czatu: wydawanie przedmiotów, magazyn, kaucje, opłaty, zgłoszenia | Osoba 5 |
-| `frontend/` | Strona internetowa (szczegóły do ustalenia) | – |
+| `backend/voice/` | Transkrypcja, synteza mowy, porównanie modeli | Maciej |
+| `backend/agent/` | Agent, prompty, tłumaczenie, nazwy chronione, bezpieczeństwo | Michał |
+| `backend/hotel/`, `data/` | Dane hotelu, pakiety, cennik, godziny otwarcia | Radek (`repository.py`: Maciej) |
+| `backend/reservations/` | Stoliki, parking, zmiana pakietu | Maciej |
+| `backend/items/` | Polecenia z czatu: wydawanie przedmiotów, magazyn, kaucje, opłaty, zgłoszenia | Olaf |
+| `frontend/` | Strona internetowa i panel recepcji | Jakub |
 | `tests/` | Testy i scenariusze rozmów | Wszyscy |
-| `docs/` | Raport | Wszyscy |
+| `docs/` | Podział pracy, schemat strony, raport | Wszyscy |
+
+Szczegółowe zadania są w [docs/team.md](docs/team.md), a schemat strony w [docs/website.md](docs/website.md).
 
 ### Dane hotelu
 
@@ -227,11 +243,23 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Następnie wpisz klucze API w pliku `.env`. Zasady pracy zespołu opisuje [CONTRIBUTING.md](CONTRIBUTING.md).
+Następnie wpisz klucze API w pliku `.env`.
+
+Uruchomienie strony (Node.js 22.22 lub nowszy):
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Strona otworzy się pod adresem `http://localhost:5173`, a panel recepcji jest pod `/recepcja`.
+
+Zasady pracy zespołu opisuje [CLAUDE.md](CLAUDE.md), a zasady wyglądu strony [.claude/skills/website/SKILL.md](.claude/skills/website/SKILL.md).
 
 ### Technologie
 
-Python · OpenAI API (Responses, GPT Transcribe, TTS) · ElevenLabs · pandas
+Python · OpenAI API (Responses, GPT Transcribe, TTS) · ElevenLabs · pandas · React · React Router · TypeScript · Vite
 
 > **Uwaga:** `gpt-4o-mini-tts` ma zostać wyłączony 6 stycznia 2027. Do syntezy mowy użyj ElevenLabs lub Realtime API (`gpt-realtime-2.1-mini`).
 

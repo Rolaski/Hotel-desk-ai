@@ -1,0 +1,2 @@
+"""Testy modułu głosu (Maciej).
+"""
