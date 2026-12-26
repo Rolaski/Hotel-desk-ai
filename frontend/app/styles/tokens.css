@@ -1,0 +1,34 @@
+:root {
+  /* Palette */
+  --ink: #000814;
+  --prussian: #001d3d;
+  --oxford: #003566;
+  --yellow: #ffc300;
+  --gold: #ffd60a;
+  --white: #fff;
+
+  /* Cool neutrals derived from ink */
+  --mist: #f1f4f8;
+  --line: #d7dee7;
+  --slate: #4d5b6c;
+  --on-dark-soft: #b4c2d3;
+  --line-on-dark: #17375c;
+
+  /* Type */
+  --font: "Hanken Grotesk", "Hanken Fallback", Arial, sans-serif;
+  --text-display: clamp(3.25rem, 2.1rem + 4.7vw, 7rem);
+  --text-title: clamp(2.375rem, 1.6rem + 3.1vw, 4.75rem);
+  --text-large: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem);
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4.6vw, 5.5rem);
+  --section: clamp(5.5rem, 11vw, 11rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --press: 120ms;
+  --state: 200ms;
+  --move: 520ms;
+}

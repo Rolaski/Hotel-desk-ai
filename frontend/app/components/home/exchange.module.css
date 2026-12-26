@@ -1,0 +1,235 @@
+.section {
+  background: var(--prussian);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(2rem, 6vw, 7rem);
+  align-items: end;
+  padding: var(--section) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--white);
+}
+
+.intro h2 {
+  grid-row: span 2;
+  font-size: var(--text-title);
+}
+
+.intro > p {
+  font-size: var(--text-lead);
+  color: var(--on-dark-soft);
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.languages label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.languages input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.languages span {
+  font-weight: 600;
+  color: var(--on-dark-soft);
+  border-bottom: 2px solid transparent;
+  transition: color var(--state) ease;
+}
+
+.languages label:hover span {
+  color: var(--white);
+}
+
+.languages input:checked + span {
+  color: var(--white);
+  border-color: var(--yellow);
+}
+
+.languages input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Every layer shares the stage's rows, so both languages always line up. */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  overflow: clip;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.layer {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.guest,
+.reception {
+  padding: clamp(1.5rem, 3vw, 2.75rem) var(--gutter) clamp(3rem, 6vw, 6rem);
+}
+
+.guest {
+  background: var(--oxford);
+  color: var(--white);
+}
+
+.window {
+  overflow: clip;
+  /* Covers the guest layer even when the rows end on half a pixel */
+  margin-block: -1px;
+  transform: translateX(100%);
+  will-change: transform;
+}
+
+.reception {
+  background: var(--white);
+  color: var(--ink);
+  transform: translateX(-100%);
+  will-change: transform;
+}
+
+.side {
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+  font-size: var(--text-lead);
+}
+
+.guest .side {
+  color: var(--on-dark-soft);
+}
+
+.reception .side {
+  justify-self: end;
+  color: var(--slate);
+}
+
+.request,
+.reply {
+  width: 45%;
+  font-size: clamp(1.375rem, 0.85rem + 1.9vw, 3rem);
+  line-height: 1.16;
+  letter-spacing: -0.028em;
+  padding-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+.request {
+  font-weight: 600;
+}
+
+.reply {
+  justify-self: end;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.line::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -2px;
+  width: 4px;
+  background: var(--yellow);
+}
+
+.handle {
+  position: absolute;
+  left: -1.375rem;
+  top: 50%;
+  width: 2.75rem;
+  height: 4.5rem;
+  margin-top: -2.25rem;
+  border-radius: 999px;
+  background: var(--yellow);
+  pointer-events: auto;
+  outline-color: var(--ink);
+}
+
+/* Grip */
+.handle::before {
+  content: "";
+  position: absolute;
+  inset: 1.6rem 1.1rem;
+  border-inline: 2px solid var(--ink);
+}
+
+.stage[data-glide="true"] :is(.window, .reception, .line) {
+  transition: transform 900ms var(--ease-in-out);
+}
+
+@media (max-width: 767px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+  }
+
+  .intro h2 {
+    grid-row: auto;
+  }
+
+  .languages {
+    margin-top: 0;
+  }
+
+  .request,
+  .reply {
+    width: 44%;
+    font-size: 1.125rem;
+  }
+
+  .side {
+    width: 40%;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .reception .side {
+    text-align: right;
+  }
+
+  /* Text fills the middle on narrow screens, so the grip moves below it */
+  .guest,
+  .reception {
+    padding-bottom: 6.5rem;
+  }
+
+  .handle {
+    top: auto;
+    bottom: 1.25rem;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-glide="true"] :is(.window, .reception, .line) {
+    transition: none;
+  }
+}

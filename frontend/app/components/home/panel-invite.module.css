@@ -1,0 +1,62 @@
+.section {
+  overflow: clip;
+  padding: var(--section) var(--gutter) 0;
+  background: var(--yellow);
+}
+
+.copy {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 1.5rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+}
+
+.copy h2 {
+  font-size: var(--text-title);
+}
+
+.copy p {
+  font-size: var(--text-lead);
+}
+
+.open {
+  --button: var(--ink);
+  --button-text: var(--white);
+  --button-hover: var(--oxford);
+  margin-top: 1.5rem;
+}
+
+.screen {
+  width: 100%;
+  height: auto;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  border-radius: 0.875rem 0.875rem 0 0;
+  background: var(--white);
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 1rem clamp(2rem, 6vw, 7rem);
+  padding: clamp(3rem, 5vw, 4.5rem) var(--gutter);
+  background: var(--ink);
+  color: var(--on-dark-soft);
+}
+
+.footer p:first-child {
+  color: var(--white);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .copy,
+  .footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Show the panel larger and let it run off the edge */
+  .screen {
+    width: 190%;
+    max-width: none;
+  }
+}

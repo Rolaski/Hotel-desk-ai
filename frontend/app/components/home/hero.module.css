@@ -1,0 +1,231 @@
+.hero {
+  position: relative;
+  min-height: max(100svh, 42rem);
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* The photo sits on the bottom edge at full width and keeps its proportions, so the bell and
+   its button stay aligned. Above the desk it is plain ink, the same colour as the hero. */
+.scene {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 16 / 9;
+}
+
+.scene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.scene .lit {
+  opacity: 0;
+  transition: opacity 1100ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.scene[data-lit="true"] .lit {
+  opacity: 1;
+}
+
+/* A small cut-out of the bell with its button down */
+.scene .plunger {
+  inset: 31.481% auto auto 67.292%;
+  width: 7.222%;
+  height: 13.827%;
+  visibility: hidden;
+}
+
+.scene[data-lit="true"] .plunger[data-pressed="true"] {
+  visibility: visible;
+}
+
+.bell {
+  position: absolute;
+  left: 48%;
+  top: 32%;
+  width: 46%;
+  height: 56%;
+  border-radius: 46% 46% 12% 12%;
+  touch-action: manipulation;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  padding: 1.25rem var(--gutter);
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+  color: var(--on-dark-soft);
+  transition: color var(--state) ease;
+}
+
+.nav a:hover {
+  color: var(--white);
+}
+
+.nav .brand {
+  margin-right: auto;
+  color: var(--white);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.copy {
+  position: relative;
+  margin-block: auto;
+  padding: 1rem var(--gutter) clamp(2.5rem, 7vh, 5rem);
+  pointer-events: none;
+}
+
+.copy > * {
+  pointer-events: auto;
+}
+
+.headline {
+  display: grid;
+  width: fit-content;
+  font-size: min(var(--text-display), 13.2svh);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  pointer-events: none;
+}
+
+.variant {
+  grid-area: 1 / 1;
+}
+
+.line {
+  display: block;
+  overflow: clip;
+  /* Room for accents, descenders and overhangs inside the mask */
+  padding: 0.12em 0.1em 0.2em;
+  margin: -0.12em -0.1em -0.2em;
+  white-space: nowrap;
+}
+
+.line > span {
+  display: block;
+  transition: transform var(--move) var(--ease-out);
+}
+
+.line:nth-child(2) > span {
+  transition-delay: 35ms;
+}
+.line:nth-child(3) > span {
+  transition-delay: 70ms;
+}
+.line:nth-child(4) > span {
+  transition-delay: 105ms;
+}
+
+.variant[data-state="waiting"] .line > span {
+  transform: translateY(130%);
+  visibility: hidden;
+  transition: none;
+}
+
+.variant[data-state="leaving"] .line > span {
+  transform: translateY(-130%);
+}
+
+.lead {
+  max-width: 21em;
+  margin-top: 1.75rem;
+  font-size: var(--text-lead);
+  color: var(--on-dark-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.ring {
+  min-height: 3.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.ring:hover {
+  color: var(--gold);
+}
+
+/* Portrait screens: text above, bell below */
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    bottom: calc(-2rem - 10vw);
+    aspect-ratio: 1290 / 2236;
+  }
+
+  .scene .plunger {
+    inset: 56.261% auto auto 43.876%;
+    width: 11.938%;
+    height: 7.335%;
+  }
+
+  .bell {
+    left: 8%;
+    top: 56%;
+    width: 84%;
+    height: 30%;
+  }
+
+  .copy {
+    margin-block: 0 auto;
+    padding-top: 0.5rem;
+  }
+
+  .lead {
+    margin-top: 1rem;
+  }
+
+  .actions {
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: max(100svh, 46rem);
+  }
+
+  .actions {
+    gap: 0.25rem 1.125rem;
+  }
+
+  .actions > :first-child {
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+  }
+
+  .ring {
+    min-height: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .variant .line > span,
+  .variant[data-state="leaving"] .line > span {
+    transition: none;
+  }
+}
