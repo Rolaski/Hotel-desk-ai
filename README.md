@@ -9,7 +9,7 @@
 
 **A hotel reception assistant without language barriers.**
 
-Course project for *Application of Artificial Intelligence Methods* (UEW, team of five).
+Course project for *Application of Artificial Intelligence Methods* (University WSB Merito Wrocław, team of five).
 
 > **Status:** the website and the reception panel work on sample data. The Python backend is still a skeleton.
 
@@ -140,7 +140,7 @@ Python · OpenAI API (Responses, GPT Transcribe, TTS) · ElevenLabs · pandas ·
 
 **Asystent recepcji hotelowej bez barier językowych.**
 
-Projekt zaliczeniowy z przedmiotu *Zastosowanie metod sztucznej inteligencji* (UEW, zespół 5-osobowy).
+Projekt zaliczeniowy z przedmiotu *Zastosowanie metod sztucznej inteligencji* (Uniwersytet WSB Merito Wrocław, zespół 5-osobowy).
 
 > **Status:** strona i panel recepcji działają na danych przykładowych. Backend w Pythonie jest jeszcze szkieletem.
 
